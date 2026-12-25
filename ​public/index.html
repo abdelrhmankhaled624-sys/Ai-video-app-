@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>توليد فيديو بالذكاء الاصطناعي | AI Video Generator</title>
-    <!-- Google Fonts & FontAwesome for Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -25,7 +24,6 @@
             margin: 0;
             padding: 0;
             font-family: 'Cairo', sans-serif;
-            scroll-behavior: smooth;
         }
 
         body {
@@ -40,7 +38,6 @@
             padding: 20px;
         }
 
-        /* الخلفية السينمائية المتحركة */
         body::before {
             content: '';
             position: absolute;
@@ -63,7 +60,6 @@
             100% { transform: translate(-2%, -3%) scale(0.98); }
         }
 
-        /* حاوية الموقع الرئيسية (Glassmorphism Box) */
         .container {
             width: 100%;
             max-width: 580px;
@@ -80,27 +76,14 @@
             animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* توهج علوي خفي */
-        .container::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 10%;
-            right: 10%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--purple-glow), var(--cyan-glow), transparent);
-            filter: blur(1px);
-        }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* الهيدر والعنوان */
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .badge {
@@ -115,7 +98,6 @@
             font-size: 0.85rem;
             font-weight: 600;
             margin-bottom: 12px;
-            letter-spacing: 0.5px;
         }
 
         .badge i {
@@ -124,12 +106,12 @@
         }
 
         @keyframes spinGlow {
-            0% { transform: rotate(0deg); filter: drop-shadow(0 0 2px var(--cyan-glow)); }
+            0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
 
         .header h1 {
-            font-size: 2rem;
+            font-size: 1.9rem;
             font-weight: 800;
             background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 70%, #06b6d4 100%);
             -webkit-background-clip: text;
@@ -139,12 +121,11 @@
 
         .header p {
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
         }
 
-        /* حقول الإدخال */
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 18px;
             position: relative;
         }
 
@@ -152,7 +133,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: #cbd5e1;
             margin-bottom: 8px;
@@ -173,7 +154,6 @@
             transform: translateY(-50%);
             color: #64748b;
             font-size: 1.1rem;
-            transition: color 0.3s;
         }
 
         .input-field {
@@ -181,11 +161,11 @@
             background: rgba(15, 18, 36, 0.6);
             border: 1.5px solid var(--glass-border);
             border-radius: 14px;
-            padding: 14px 45px 14px 15px;
+            padding: 13px 45px 13px 15px;
             color: var(--text-primary);
             font-size: 0.95rem;
             outline: none;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
         }
 
         .input-field:focus {
@@ -194,20 +174,14 @@
             background: rgba(15, 18, 36, 0.8);
         }
 
-        .input-field:focus + i.prefix-icon {
-            color: var(--purple-glow);
-        }
-
         textarea.input-field {
             resize: none;
-            min-height: 110px;
-            padding: 14px 45px 14px 15px;
+            min-height: 100px;
         }
 
-        /* اقتراحات سريعة (Prompts) */
         .suggestions {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
             margin-top: 8px;
         }
@@ -216,8 +190,8 @@
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 0.8rem;
+            padding: 4px 10px;
+            font-size: 0.78rem;
             color: #94a3b8;
             cursor: pointer;
             transition: all 0.25s;
@@ -227,17 +201,15 @@
             background: rgba(99, 102, 241, 0.15);
             border-color: rgba(99, 102, 241, 0.4);
             color: #e2e8f0;
-            transform: translateY(-1px);
         }
 
-        /* زر التوليد التفاعلي */
         .btn-generate {
             width: 100%;
             background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #06b6d4 100%);
             border: none;
             border-radius: 14px;
-            padding: 16px;
-            font-size: 1.1rem;
+            padding: 15px;
+            font-size: 1.05rem;
             font-weight: 700;
             color: #ffffff;
             cursor: pointer;
@@ -245,28 +217,25 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.3s;
             box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
-            position: relative;
-            overflow: hidden;
-            margin-top: 10px;
         }
 
         .btn-generate:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.45),
-                        0 0 15px rgba(6, 182, 212, 0.3);
+            box-shadow: 0 12px 25px rgba(99, 102, 241, 0.45);
         }
 
-        .btn-generate:active {
-            transform: translateY(1px);
+        .btn-generate:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
         }
 
-        /* تأثير تحميل */
         .spinner {
             display: none;
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border: 3px solid rgba(255, 255, 255, 0.3);
             border-top-color: #ffffff;
             border-radius: 50%;
@@ -277,23 +246,33 @@
             to { transform: rotate(360deg); }
         }
 
-        /* قسم العرض والمعاينة */
         .preview-box {
-            margin-top: 25px;
+            margin-top: 22px;
             background: rgba(10, 12, 24, 0.5);
             border: 1px dashed var(--glass-border);
             border-radius: 16px;
-            padding: 20px;
+            padding: 22px;
             text-align: center;
             color: #64748b;
-            font-size: 0.9rem;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             transition: all 0.3s;
         }
 
-        /* الفوتر */
+        video {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
         .footer {
             text-align: center;
-            margin-top: 25px;
+            margin-top: 22px;
             font-size: 0.78rem;
             color: #475569;
         }
@@ -306,7 +285,6 @@
 <body>
 
     <div class="container">
-        <!-- الهيدر -->
         <div class="header">
             <div class="badge">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -316,19 +294,17 @@
             <p>حوّل خيالك وأفكارك إلى مقاطع فيديو سينمائية فورية</p>
         </div>
 
-        <!-- حقل Model Version -->
         <div class="form-group">
             <label class="form-label">
                 <i class="fa-solid fa-cube"></i>
-                <span>رقم نسخة الموديل (Model Version ID)</span>
+                <span>نسخة الموديل (Model Version ID)</span>
             </label>
             <div class="input-wrapper">
-                <input type="text" id="model-id" class="input-field" placeholder="أدخل رقم الموديل (مثال: gen-3-alpha)">
+                <input type="text" id="model-id" class="input-field" value="263e4ec" placeholder="أدخل رقم نسخة الموديل أو Hash">
                 <i class="fa-solid fa-code-branch prefix-icon"></i>
             </div>
         </div>
 
-        <!-- حقل الوصف Prompt -->
         <div class="form-group">
             <label class="form-label">
                 <i class="fa-solid fa-keyboard"></i>
@@ -338,28 +314,25 @@
                 <textarea id="prompt" class="input-field" placeholder="مثال: رائد فضاء يسير في غابة مضيئة على كوكب غريب، تصوير سينمائي 4K..."></textarea>
                 <i class="fa-solid fa-film prefix-icon"></i>
             </div>
-            <!-- اقتراحات سريعة -->
             <div class="suggestions">
                 <div class="suggestion-tag" onclick="useSuggestion('رائد فضاء يسير في غابة مضيئة على كوكب غريب، سينمائي 4k')">🚀 رائد فضاء</div>
-                <div class="suggestion-tag" onclick="useSuggestion('مدينة مستقبلية تحت المطر بأسلوب السايبربانك، أضواء نيون')">🌆 مدينة مستقبلية</div>
+                <div class="suggestion-tag" onclick="useSuggestion('مدينة مستقبلية تحت المطر بأسلوب السايبربانك، أضواء نيون')">🌆 سايبربانك</div>
                 <div class="suggestion-tag" onclick="useSuggestion('شروق الشمس فوق جبال الضباب مع تحليق طائر نسر، تصوير درون')">🦅 جبال وطبيعة</div>
             </div>
         </div>
 
-        <!-- زر التوليد -->
         <button id="btn-submit" class="btn-generate" onclick="generateVideo()">
             <i class="fa-solid fa-bolt" id="btn-icon"></i>
             <span id="btn-text">توليد الفيديو الآن</span>
             <div id="spinner" class="spinner"></div>
         </button>
 
-        <!-- صندوق المعاينة -->
         <div class="preview-box" id="preview-box">
-            <i class="fa-solid fa-photo-film" style="font-size: 2rem; margin-bottom: 8px; color: #334155;"></i>
-            <p>الفيديو الذي سيتم توليده سيظهر هنا</p>
+            <i class="fa-solid fa-photo-film" style="font-size: 2.2rem; margin-bottom: 10px; color: #334155;"></i>
+            <p style="font-weight: 600; color: #cbd5e1;">الفيديو الذي سيتم توليده سيظهر هنا</p>
+            <p style="font-size: 0.8rem; color: #64748b; margin-top: 4px;">اكتب الوصف واضغط توليد لبدء المعالجة</p>
         </div>
 
-        <!-- الفوتر -->
         <div class="footer">
             <span>مدعوم بـ <a href="#">Vercel</a> & GitHub • AI Video Gen</span>
         </div>
@@ -370,40 +343,110 @@
             document.getElementById('prompt').value = text;
         }
 
-        function generateVideo() {
+        async function generateVideo() {
+            const modelId = document.getElementById('model-id').value.trim();
+            const promptText = document.getElementById('prompt').value.trim();
             const btn = document.getElementById('btn-submit');
             const btnText = document.getElementById('btn-text');
             const btnIcon = document.getElementById('btn-icon');
             const spinner = document.getElementById('spinner');
             const preview = document.getElementById('preview-box');
 
-            // تفعيل حالة التحميل والتأثيرات
-            btnText.innerText = "جاري التوليد... انتظر قليلاً";
+            if (!promptText) {
+                alert('من فضلك اكتب وصف الفيديو أولاً!');
+                return;
+            }
+
+            btnText.innerText = "جاري إرسال الطلب...";
             btnIcon.style.display = "none";
             spinner.style.display = "inline-block";
-            btn.style.opacity = "0.85";
             btn.disabled = true;
 
             preview.innerHTML = `
-                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 1.8rem; color: #6366f1; margin-bottom: 10px;"></i>
-                <p style="color: #a5b4fc;">جاري إرسال الطلب ومعالجة الفيديو بالذكاء الاصطناعي...</p>
+                <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: #6366f1; margin-bottom: 12px;"></i>
+                <p style="color: #e2e8f0; font-weight: 600;">جاري الاتصال بالذكاء الاصطناعي...</p>
+                <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">يرجى الانتظار، يتم إرسال الطلب إلى Replicate</p>
             `;
 
-            // هنا يمكنك ربط الـ API الخاص بك بدلاً من الـ setTimeout
-            setTimeout(() => {
+            try {
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: promptText, version: modelId })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'فشل إرسال الطلب للذكاء الاصطناعي');
+                }
+
+                // متابعة حالة الفيديو
+                checkStatus(data.id || data.prediction_id);
+
+            } catch (err) {
+                preview.innerHTML = `
+                    <i class="fa-solid fa-triangle-exclamation" style="font-size: 2.2rem; color: #ef4444; margin-bottom: 10px;"></i>
+                    <p style="color: #fca5a5; font-weight: 600;">حدث خطأ أثناء التوليد</p>
+                    <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 6px;">${err.message}</p>
+                `;
                 btnText.innerText = "توليد الفيديو الآن";
                 btnIcon.style.display = "inline-block";
                 spinner.style.display = "none";
-                btn.style.opacity = "1";
                 btn.disabled = false;
-                
-                preview.innerHTML = `
-                    <div style="color: #22c55e; margin-bottom: 10px;">
-                        <i class="fa-solid fa-circle-check" style="font-size: 2rem;"></i>
-                    </div>
-                    <p style="color: #e2e8f0; font-weight: 600;">تم إرسال الطلب بنجاح!</p>
-                    <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">جاري تجهيز الفيديو في الخلفية...</p>
-                `;
+            }
+        }
+
+        async function checkStatus(id) {
+            const preview = document.getElementById('preview-box');
+            const btn = document.getElementById('btn-submit');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const spinner = document.getElementById('spinner');
+
+            const interval = setInterval(async () => {
+                try {
+                    const res = await fetch(`/api/predictions/${id}`);
+                    const data = await res.json();
+
+                    if (data.status === 'starting' || data.status === 'processing') {
+                        preview.innerHTML = `
+                            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: #06b6d4; margin-bottom: 12px;"></i>
+                            <p style="color: #e2e8f0; font-weight: 600;">جاري معالجة وتوليد الفيديو الآن...</p>
+                            <p style="font-size: 0.82rem; color: #94a3b8; margin-top: 6px;">الحالة الحالية: ${data.status === 'processing' ? 'توليد لقطات الفيديو' : 'تحضير الموديل'}</p>
+                        `;
+                    } else if (data.status === 'succeeded') {
+                        clearInterval(interval);
+                        const videoUrl = Array.isArray(data.output) ? data.output[0] : data.output;
+                        
+                        preview.innerHTML = `
+                            <div style="color: #22c55e; margin-bottom: 8px;">
+                                <i class="fa-solid fa-circle-check" style="font-size: 2rem;"></i>
+                            </div>
+                            <p style="color: #e2e8f0; font-weight: 600; margin-bottom: 10px;">🎉 تم توليد الفيديو بنجاح!</p>
+                            <video controls autoplay loop src="${videoUrl}"></video>
+                        `;
+
+                        btnText.innerText = "توليد الفيديو الآن";
+                        btnIcon.style.display = "inline-block";
+                        spinner.style.display = "none";
+                        btn.disabled = false;
+                    } else if (data.status === 'failed') {
+                        clearInterval(interval);
+                        throw new Error(data.error || 'فشلت معالجة الفيديو');
+                    }
+                } catch (err) {
+                    clearInterval(interval);
+                    preview.innerHTML = `
+                        <i class="fa-solid fa-triangle-exclamation" style="font-size: 2rem; color: #ef4444; margin-bottom: 10px;"></i>
+                        <p style="color: #fca5a5; font-weight: 600;">فشل توليد الفيديو</p>
+                        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 6px;">${err.message}</p>
+                    `;
+                    btnText.innerText = "توليد الفيديو الآن";
+                    btnIcon.style.display = "inline-block";
+                    spinner.style.display = "none";
+                    btn.disabled = false;
+                }
             }, 3000);
         }
     </script>
