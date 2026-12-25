@@ -1,30 +1,41 @@
 export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const token = process.env.REPLICATE_API_TOKEN;
-  if (!token) {
-    return res.status(500).json({ error: "REPLICATE_API_TOKEN is not set" });
+  const { prompt, version, aspect_ratio = '16:9' } = req.body;
+  const apiKey = process.env.REPLICATE_API_TOKEN;
+
+  if (!apiKey) {
+    return res.status(500).json({ error: 'REPLICATE_API_TOKEN is missing' });
   }
 
-  const { prompt, version } = req.body || {};
-  if (!prompt || !version) {
-    return res.status(400).json({ error: "prompt and version are required" });
+  if (!version || !prompt) {
+    return res.status(400).json({ error: 'version and prompt are required' });
   }
 
-  const response = await fetch("https://api.replicate.com/v1/predictions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      version,
-      input: { prompt },
-    }),
-  });
+  try {
+    const isModelSlug = version.includes('/') && !version.includes(':');
+    const endpoint = isModelSlug
+      ? `https://api.replicate.com/v1/models/${version}/predictions`
+      : 'https://api.replicate.com/v1/predictions';
 
-  const data = await response.json();
-  return res.status(response.status).json(data);
+    const payload = isModelSlug
+      ? { input: { prompt, aspect_ratio } }
+      : { version, input: { prompt, aspect_ratio } };
+
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json();
+    return res.status(response.status).json(data);
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
 }
